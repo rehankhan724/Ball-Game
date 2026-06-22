@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://2stbo4km5ppo"]
+
+[ext_resource type="PackedScene" uid="uid://ky6orlfkfwer" path="res://scenes/paddle.tscn" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://cv4d7y60fhlld" path="res://scripts/level.gd" id="1_w8frs"]
+[ext_resource type="PackedScene" uid="uid://eow2a0yl5jf6" path="res://scenes/ball.tscn" id="2_w7c3h"]
+[ext_resource type="Texture2D" uid="uid://cv6cbqmb2n5k3" path="res://assets/background.png" id="4_mx8sn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7c3h"]
+size = Vector2(33.959785, 654)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w8frs"]
+size = Vector2(28.986061, 649.0123)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx8sn"]
+size = Vector2(1228.5, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppgk2"]
+size = Vector2(1163, 28)
+
+[node name="level" type="Node2D" unique_id=2109232534]
+script = ExtResource("1_w8frs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=143256147]
+position = Vector2(577, 330)
+
+[node name="Paddle" parent="." unique_id=1185718409 instance=ExtResource("1_2q6dc")]
+position = Vector2(509, 600)
+
+[node name="Ball" parent="." unique_id=904275737 instance=ExtResource("2_w7c3h")]
+position = Vector2(637, 457)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=72160634]
+
+[node name="Left Wall" type="CollisionShape2D" parent="Walls" unique_id=2041011198]
+position = Vector2(-18.979599, 325.91113)
+rotation = 0.0065920274
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_w7c3h")
+
+[node name="Right Wall" type="CollisionShape2D" parent="Walls" unique_id=1186503629]
+position = Vector2(1170.4584, 327.23016)
+rotation = 0.006655514
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="celling" type="CollisionShape2D" parent="Walls" unique_id=517938222]
+position = Vector2(572.75, -12)
+shape = SubResource("RectangleShape2D_mx8sn")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1851273624]
+modulate = Color(1, 1, 1, 0.09019608)
+z_index = -1
+position = Vector2(585, 328)
+texture = ExtResource("4_mx8sn")
+
+[node name="Deathzone" type="Area2D" parent="." unique_id=1029435608]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deathzone" unique_id=703353983]
+position = Vector2(577, 670)
+shape = SubResource("RectangleShape2D_ppgk2")
+
+[connection signal="body_entered" from="Deathzone" to="Ball" method="_on_deathzone_body_entered"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ky6orlfkfwer"]
+
+[ext_resource type="Script" uid="uid://dxy0u6rfckeub" path="res://scripts/paddle.gd" id="1_y7wee"]
+[ext_resource type="Texture2D" uid="uid://dremrwtgbftj0" path="res://assets/paddle.png" id="2_mo4dg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y7wee"]
+radius = 14.999232
+height = 185.88928
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1185718409]
+motion_mode = 1
+script = ExtResource("1_y7wee")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=504087668]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_mo4dg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1091117980]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_y7wee")
